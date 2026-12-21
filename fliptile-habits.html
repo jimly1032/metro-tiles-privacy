@@ -38,13 +38,15 @@
 
     <h2>1. Data stored on your device</h2>
     <p>The app stores the habits you create (names, colours, icons, schedules, tile sizes and reminder
-    times), your check-ins, streaks, settings, trial status, and — if the app ever crashes — a short
-    local crash note, only in the app's private storage on your device. This data is not transmitted
+    times), your check-ins (including the time of day you checked in), any one-line notes you add, streaks, settings, trial status, and a short local diagnostic log (crash notes, data-recovery,
+    billing-check result codes and reminder catch-up counts — no habit names or notes),
+    only in the app's private storage on your device. The diagnostic log is never uploaded;
+    you can view its size, export it, or clear it in Settings. This data is not transmitted
     to us and we cannot see it.</p>
 
     <h2>2. Data we collect</h2>
     <p>We do not collect, sell, or share your personal data. The app contains no advertising SDKs and
-    no analytics or tracking SDKs.</p>
+    no analytics or tracking SDKs of ours. The Google Play Billing library may send Google its own purchase/diagnostic data (see §3).</p>
 
     <h2>3. Purchases (Google Play)</h2>
     <p>Optional FlipTile Pro purchases are processed entirely by Google Play Billing. We never receive
@@ -66,13 +68,16 @@
 
     <h2>5. Backup export and import</h2>
     <p>If you use Export backup, the app writes a backup file to a location you pick with the system
-    file picker. That file contains your habits and check-ins; where you keep or send it is entirely
+    file picker. That file is plain text and contains your habits, check-ins and notes; where you keep or send it is entirely
     under your control, so treat it like any personal file. Import reads a backup file you pick.
     Backups are never uploaded by the app.</p>
 
-    <h2>6. Widgets and notifications</h2>
+    <h2>6. Widgets, notifications and share cards</h2>
     <p>The home-screen widget and reminder notifications display your habit names and today's progress
-    on your own device. Anyone who can see your screen can see them; that is under your control.</p>
+    on your own device. Anyone who can see your screen can see them; that is under your control.
+    If you use the share card, the app renders an image with your habit name, streak and year wall
+    into its cache and hands it to the app you pick in the system share sheet; where it goes from
+    there is under your control.</p>
 
     <h2>7. Deleting your data</h2>
     <p>Delete a habit in the app to remove it and its check-ins, or uninstall the app to remove all
@@ -102,12 +107,12 @@
     无广告、无数据分析，也没有接收你习惯数据的服务器。</p>
 
     <h2>1. 保存在本机的数据</h2>
-    <p>应用会把你创建的习惯（名称、颜色、图标、频率、磁贴大小、提醒时间）、打卡记录、连续天数、
-    设置、试用状态，以及万一崩溃时的一条简短本地崩溃记录，仅保存在应用在本机的私有存储中。
+    <p>应用会把你创建的习惯（名称、颜色、图标、频率、磁贴大小、提醒时间）、打卡记录（含打卡时刻）、你添加的一句话备注、连续天数、
+    设置、试用状态，以及一份简短的本地诊断日志（崩溃记录、数据恢复、支付核对结果码与提醒补发次数——不含习惯名称或备注），仅保存在应用在本机的私有存储中。诊断日志不会上传；你可以在设置中查看条数、导出或清除它。
     这些数据不会发送给我们，我们也无法看到。</p>
 
     <h2>2. 我们收集的数据</h2>
-    <p>我们不收集、不出售、不共享你的个人数据。应用不含广告 SDK，也不含数据分析或追踪 SDK。</p>
+    <p>我们不收集、不出售、不共享你的个人数据。应用不含广告 SDK，也不含我们的数据分析或追踪 SDK。Google Play 支付库可能向 Google 发送其自身的购买/诊断数据（见第 3 条）。</p>
 
     <h2>3. 购买（Google Play）</h2>
     <p>可选的 FlipTile Pro 购买完全由 Google Play 支付处理，我们不会收到你的银行卡信息。
@@ -126,13 +131,14 @@
     <p>应用不申请通讯录、照片、文件、位置、麦克风或相机权限。</p>
 
     <h2>5. 备份导出与导入</h2>
-    <p>使用「导出备份」时，应用会把备份文件写到你通过系统文件选择器选定的位置。备份文件包含
-    你的习惯和打卡记录，存放在哪里、发给谁完全由你决定，请像对待个人文件一样保管。
+    <p>使用「导出备份」时，应用会把备份文件写到你通过系统文件选择器选定的位置。备份文件是明文，包含
+    你的习惯、打卡记录和备注，存放在哪里、发给谁完全由你决定，请像对待个人文件一样保管。
     导入则读取你选定的备份文件。应用不会上传备份。</p>
 
-    <h2>6. 小组件与通知</h2>
+    <h2>6. 小组件、通知与分享卡</h2>
     <p>桌面小组件和提醒通知会在你自己的设备上显示习惯名称和今日进度。能看到你屏幕的人就能
-    看到它们，这由你掌控。</p>
+    看到它们，这由你掌控。如果你使用分享卡，应用会把含习惯名称、连续天数和年格子墙的图片
+    生成到缓存中，并交给你在系统分享面板中选择的应用；之后发到哪里由你决定。</p>
 
     <h2>7. 删除你的数据</h2>
     <p>在应用内删除习惯即可删除该习惯及其打卡记录；卸载应用即可删除本机上的全部应用数据。
