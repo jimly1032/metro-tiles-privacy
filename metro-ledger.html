@@ -64,11 +64,20 @@
       The app does not request SMS permission and does not read your text messages.</li>
       <li><strong>Share import</strong> — text or images you explicitly share to the app from
       another app are parsed on your device into a draft; images are not uploaded.</li>
+      <li><strong>Photo / screenshot OCR</strong> — when you take a receipt photo with the
+      system camera, pick a payment screenshot, or share one to the app, the bundled offline
+      OCR model reads the amount and merchant entirely on your device. The image is never
+      uploaded and is not stored: a camera photo is kept only in temporary cache during
+      recognition and deleted immediately after. Only the resulting draft text (amount,
+      merchant, category guess) is kept, for you to approve, edit or discard.</li>
       <li><strong>Voice entry</strong> — uses the system speech-recognition service; the app
       does not request microphone permission, and any online processing of your voice is by
       that system service provider.</li>
     </ul>
-    <p>The app does not request access to your contacts, location, camera or photo library.</p>
+    <p>The app does not request access to your contacts or location, and it holds no camera
+    or photo-library permission: photos come only from the system camera or picker you open
+    yourself. The app has no internet permission; Pro purchases go through Google Play, and
+    OCR runs with an offline model bundled in the app.</p>
     <h2>Backup export and import</h2>
     <p>Export writes a backup (JSON) or CSV file to a location you pick with the system file
     picker. That file contains your ledger; where you keep or send it is entirely under your
@@ -88,7 +97,7 @@
     <p>If a future version changes how data is handled, this page will be updated before that
     version is released, and the date above will change.</p>
     <h2>Contact</h2>
-    <p>Questions about this policy: <a href="mailto:jimly1032@gmail.com">jimly1032@gmail.com</a></p>
+    <p>Questions about this policy: <a href="mailto:jimly@muse.ai">jimly@muse.ai</a></p>
   </section>
 
   <hr>
@@ -121,10 +130,16 @@
       草稿外不保存通知历史。你可随时在系统设置中关闭。应用不申请短信权限，也不读取你的短信。</li>
       <li><strong>分享导入</strong>——你主动从其他应用分享到本应用的文本或图片，只在本机解析
       为草稿；图片不会上传。</li>
+      <li><strong>拍照/截图 OCR</strong>——当你用系统相机拍小票、选择支付截图，或把截图分享
+      到本应用时，应用内打包的离线 OCR 模型完全在本机识别金额和商户。图片不会上传、不会保存：
+      相机照片只在识别期间暂存在临时缓存中，识别后立即删除。仅保留识别出的草稿文字（金额、
+      商户、分类猜测），由你确认、修改或丢弃。</li>
       <li><strong>语音记账</strong>——使用系统语音识别服务；应用不申请麦克风权限，语音如需
       联网处理，由该系统服务提供方处理。</li>
     </ul>
-    <p>应用不申请通讯录、位置、相机或相册权限。</p>
+    <p>应用不申请通讯录或位置权限，也不持有相机或相册权限：照片只来自你亲自打开的系统相机
+    或图片选择器。应用没有联网权限；Pro 购买通过 Google Play 完成，OCR 使用应用内打包的
+    离线模型在本机运行。</p>
     <h2>备份导出与导入</h2>
     <p>导出会把备份（JSON）或 CSV 文件写到你通过系统文件选择器选定的位置。备份文件包含你的
     账本，存放在哪里、发给谁完全由你决定，请像对待个人财务文件一样保管。导入则读取你选定的
@@ -140,7 +155,7 @@
     <h2>政策变更</h2>
     <p>如未来版本改变数据处理方式，本页会在该版本发布前更新，并同步修改上方日期。</p>
     <h2>联系我们</h2>
-    <p>关于本政策的问题：<a href="mailto:jimly1032@gmail.com">jimly1032@gmail.com</a></p>
+    <p>关于本政策的问题：<a href="mailto:jimly@muse.ai">jimly@muse.ai</a></p>
   </section>
 </main>
 </body>
