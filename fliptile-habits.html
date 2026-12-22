@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FlipTile Habits — Privacy Policy / 翻面习惯隐私政策</title>
+<title>FlipTile Habits — Privacy Policy / 磁贴习惯隐私政策</title>
 <style>
   :root{color-scheme:dark light}
   body{margin:0;background:#111;color:#f2f2f2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;line-height:1.65}
@@ -31,15 +31,16 @@
   <section id="en" lang="en">
     <h1>Privacy Policy</h1>
     <p class="meta">FlipTile Habits (package: com.fliptile.habits)<br>
-    Last updated: 21 December 2026</p>
+    Last updated: 22 December 2026</p>
 
     <p class="note"><strong>The short version:</strong> your habits and check-ins stay on your phone.
     FlipTile Habits has no account, no ads, no analytics, and no server of ours that receives your habit data.</p>
 
     <h2>1. Data stored on your device</h2>
     <p>The app stores the habits you create (names, colours, icons, schedules, tile sizes and reminder
-    times), your check-ins (including the time of day you checked in), any one-line notes you add, streaks, settings, trial status, and a short local diagnostic log (crash notes, data-recovery,
-    billing-check result codes and reminder catch-up counts — no habit names or notes),
+    times), your check-ins (including the time of day you checked in), any one-line notes you add, streaks, settings, trial status, and a short local diagnostic log (event codes only —
+    crash notes, data-recovery, billing-check result codes and reminder catch-up counts; no habit
+    names or notes; at most the most recent 200 lines are kept),
     only in the app's private storage on your device. The diagnostic log is never uploaded;
     you can view its size, export it, or clear it in Settings. This data is not transmitted
     to us and we cannot see it.</p>
@@ -51,18 +52,27 @@
     <h2>3. Purchases (Google Play)</h2>
     <p>Optional FlipTile Pro purchases are processed entirely by Google Play Billing. We never receive
     your payment card details. The app only learns from Google Play whether Pro is active, so it can
-    unlock Pro features and restore purchases. Google's handling of purchase and diagnostic data is
-    governed by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
-    The app requests internet access only so Google Play Billing can work.</p>
+    unlock Pro features and restore purchases. The Play Billing library also includes Google's
+    datatransport component, which may upload the library's own billing diagnostics to Google;
+    we do not receive, store, or have access to that diagnostics data. Google's handling of
+    purchase and diagnostic data is governed by the
+    <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
+    The app requests internet and network-state access only so Google Play Billing
+    (including that diagnostics upload) can work.</p>
 
     <h2>4. Permissions</h2>
     <ul>
       <li><strong>Notifications</strong> — only to show reminders you set for your habits. Requested
       only when you set a reminder; you can decline or turn notifications off at any time.</li>
-      <li><strong>Exact alarms</strong> — only so a reminder you set arrives at the time you chose.</li>
+      <li><strong>Exact alarms</strong> — so a reminder you set arrives at the time you chose.
+      If you have already granted this permission, the app also uses it to rotate/refresh
+      the home-screen widget on schedule; the app does not ask for this permission for the
+      widget alone. You grant it in system settings; if it is not granted, reminders still
+      fire but may arrive late (the app tells you so) and the widget refreshes less precisely.</li>
       <li><strong>Run at startup</strong> — only to reschedule your reminders after the phone restarts,
       and after time-zone or clock changes.</li>
-      <li><strong>Internet / network state</strong> — only for Google Play Billing (see §3).</li>
+      <li><strong>Internet / network state</strong> — only for Google Play Billing and its
+      diagnostics upload to Google (see §3).</li>
     </ul>
     <p>The app does not request access to your contacts, photos, files, location, microphone, or camera.</p>
 
@@ -71,18 +81,28 @@
     file picker. That file is plain text and contains your habits, check-ins and notes; where you keep or send it is entirely
     under your control, so treat it like any personal file. Import reads a backup file you pick.
     Backups are never uploaded by the app.</p>
+    <p>Please note: the app is excluded from Android cloud backup and from device-to-device
+    transfer, so your data does not move to a new phone automatically. If you switch phones or
+    uninstall without exporting a backup first, your habits and check-ins are lost and we cannot
+    recover them — export a backup and import it on the new device.</p>
 
     <h2>6. Widgets, notifications and share cards</h2>
     <p>The home-screen widget and reminder notifications display your habit names and today's progress
     on your own device. Anyone who can see your screen can see them; that is under your control.
     If you use the share card, the app renders an image with your habit name, streak and year wall
     into its cache and hands it to the app you pick in the system share sheet; where it goes from
-    there is under your control.</p>
+    there is under your control. If you use the Metro Tiles launcher, its FlipTile tile can
+    read a snapshot (habit name, today's status, streak and the last 35 days) through
+    an on-device interface that answers only that launcher app; swiping on that tile can also
+    write today's check-in back through the same interface, and only when you swipe. No other
+    app can use it, and nothing leaves your device.</p>
 
     <h2>7. Deleting your data</h2>
     <p>Delete a habit in the app to remove it and its check-ins, or uninstall the app to remove all
     app data from the device. Because we hold no copy, we cannot recover deleted data — export a
-    backup first if you may want it later. The app is excluded from Android cloud backup.</p>
+    backup first if you may want it later. The app is excluded from Android cloud backup and
+    device-to-device transfer (see §5), so uninstalling or switching phones without an exported
+    backup permanently deletes your data.</p>
 
     <h2>8. Children</h2>
     <p>FlipTile Habits is a general-audience habit tracker and is not directed at children. It collects
@@ -100,15 +120,15 @@
 
   <section id="zh" lang="zh-CN">
     <h1>隐私政策</h1>
-    <p class="meta">翻面习惯 FlipTile Habits（包名：com.fliptile.habits）<br>
-    最后更新：2026 年 12 月 21 日</p>
+    <p class="meta">磁贴习惯 FlipTile Habits（包名：com.fliptile.habits）<br>
+    最后更新：2026 年 12 月 22 日</p>
 
-    <p class="note"><strong>简短版：</strong>你的习惯和打卡只保存在你的手机上。翻面习惯无账号、
+    <p class="note"><strong>简短版：</strong>你的习惯和打卡只保存在你的手机上。磁贴习惯无账号、
     无广告、无数据分析，也没有接收你习惯数据的服务器。</p>
 
     <h2>1. 保存在本机的数据</h2>
     <p>应用会把你创建的习惯（名称、颜色、图标、频率、磁贴大小、提醒时间）、打卡记录（含打卡时刻）、你添加的一句话备注、连续天数、
-    设置、试用状态，以及一份简短的本地诊断日志（崩溃记录、数据恢复、支付核对结果码与提醒补发次数——不含习惯名称或备注），仅保存在应用在本机的私有存储中。诊断日志不会上传；你可以在设置中查看条数、导出或清除它。
+    设置、试用状态，以及一份简短的本地诊断日志（只记事件码：崩溃记录、数据恢复、支付核对结果码与提醒补发次数——不含习惯名称或备注，最多保留最近 200 行），仅保存在应用在本机的私有存储中。诊断日志不会上传；你可以在设置中查看条数、导出或清除它。
     这些数据不会发送给我们，我们也无法看到。</p>
 
     <h2>2. 我们收集的数据</h2>
@@ -116,17 +136,23 @@
 
     <h2>3. 购买（Google Play）</h2>
     <p>可选的 FlipTile Pro 购买完全由 Google Play 支付处理，我们不会收到你的银行卡信息。
-    应用只从 Google Play 获知 Pro 是否开通，以解锁 Pro 功能和恢复购买。Google 对购买及诊断
+    应用只从 Google Play 获知 Pro 是否开通，以解锁 Pro 功能和恢复购买。Google Play 支付库
+    还包含 Google 的 datatransport 组件，可能把该库自身的支付诊断数据上传给 Google；
+    我们不接收、不存储、也无法访问这些诊断数据。Google 对购买及诊断
     数据的处理适用<a href="https://policies.google.com/privacy">《Google 隐私政策》</a>。
-    应用申请联网权限仅为使 Google Play 支付正常工作。</p>
+    应用申请联网与网络状态权限仅为使 Google Play 支付（包括上述诊断上传）正常工作。</p>
 
     <h2>4. 权限</h2>
     <ul>
       <li><strong>通知</strong>——仅用于显示你为习惯设置的提醒；只在你设置提醒时才申请，
       你可以拒绝或随时关闭。</li>
-      <li><strong>精确闹钟</strong>——仅为让提醒在你选定的时间准时到达。</li>
+      <li><strong>精确闹钟</strong>——为让提醒在你选定的时间准时到达；如你已授予该权限，
+      应用也会用它按时轮播/刷新桌面小组件，应用不会仅为小组件索要该权限。该权限由你在
+      系统设置中授予；未授予时提醒照常发出但可能迟到（应用内会明确提示），小组件刷新
+      也会改为非精确方式。</li>
       <li><strong>开机启动</strong>——仅为在手机重启、时区或系统时间变化后重新安排提醒。</li>
-      <li><strong>联网 / 网络状态</strong>——仅用于 Google Play 支付（见第 3 条）。</li>
+      <li><strong>联网 / 网络状态</strong>——仅用于 Google Play 支付及其向 Google 的诊断
+      上传（见第 3 条）。</li>
     </ul>
     <p>应用不申请通讯录、照片、文件、位置、麦克风或相机权限。</p>
 
@@ -134,19 +160,26 @@
     <p>使用「导出备份」时，应用会把备份文件写到你通过系统文件选择器选定的位置。备份文件是明文，包含
     你的习惯、打卡记录和备注，存放在哪里、发给谁完全由你决定，请像对待个人文件一样保管。
     导入则读取你选定的备份文件。应用不会上传备份。</p>
+    <p>请注意：本应用不参与 Android 云备份，也不参与换机迁移，数据不会自动转移到新手机。
+    如未先导出备份就换机或卸载，你的习惯和打卡记录将丢失且我们无法恢复——请先导出备份，
+    再在新设备上导入。</p>
 
     <h2>6. 小组件、通知与分享卡</h2>
     <p>桌面小组件和提醒通知会在你自己的设备上显示习惯名称和今日进度。能看到你屏幕的人就能
     看到它们，这由你掌控。如果你使用分享卡，应用会把含习惯名称、连续天数和年格子墙的图片
-    生成到缓存中，并交给你在系统分享面板中选择的应用；之后发到哪里由你决定。</p>
+    生成到缓存中，并交给你在系统分享面板中选择的应用；之后发到哪里由你决定。如果你使用
+    Metro Tiles 启动器，它的 FlipTile 磁贴可通过本机接口读取习惯名称、今日状态、连续
+    天数和最近 35 天格子墙；你在该磁贴上滑动打卡时，也会通过同一接口把今日打卡写回，
+    不滑动就不会写。该接口只应答该启动器，其他应用用不了，数据不离开你的设备。</p>
 
     <h2>7. 删除你的数据</h2>
     <p>在应用内删除习惯即可删除该习惯及其打卡记录；卸载应用即可删除本机上的全部应用数据。
     由于我们不保留副本，删除后我们无法恢复——如日后可能需要，请先导出备份。
-    本应用不参与 Android 云备份。</p>
+    本应用不参与 Android 云备份与换机迁移（见第 5 条），未导出备份就卸载或换机将
+    永久删除你的数据。</p>
 
     <h2>8. 儿童</h2>
-    <p>翻面习惯是面向普通用户的习惯打卡工具，并非面向儿童设计；它不收集任何人的个人数据，
+    <p>磁贴习惯是面向普通用户的习惯打卡工具，并非面向儿童设计；它不收集任何人的个人数据，
     包括儿童。</p>
 
     <h2>9. 政策变更</h2>
