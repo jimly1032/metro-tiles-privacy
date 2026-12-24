@@ -33,7 +33,7 @@
     <p class="meta">MicroLedger (package: com.metroledger.ledger)<br>
     Last updated: 24 December 2026</p>
     <p class="note"><strong>The short version:</strong> your ledger stays on your phone.
-    MicroLedger has no account, no ads, no analytics, and no internet permission in this version.</p>
+    MicroLedger has no account, no ads and no analytics. It uses the network only if you turn on auto currency conversion, and then only to fetch a reference exchange rate for a currency pair.</p>
     <h2>Data stored on your device</h2>
     <p>The app stores the accounts, transactions, categories, budgets, repayment reminders,
     drafts, settings and trial status you create, only in the app's private storage on your
@@ -49,9 +49,7 @@
     Pro is active, so it can unlock Pro features and restore purchases. Google's handling of
     purchase and diagnostic data is governed by the
     <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. The bundled
-    Google Play Billing / ML Kit libraries include Google diagnostic-transport components;
-    this app declares no internet permission, so they have no network path from inside
-    this app. ML Kit use is also governed by the
+    Google Play Billing / ML Kit libraries include Google diagnostic-transport components. ML Kit use is also governed by the
     <a href="https://developers.google.com/ml-kit/terms">ML Kit Terms of Service</a>.</p>
     <h2>Permissions and optional features</h2>
     <ul>
@@ -84,8 +82,15 @@
     </ul>
     <p>Voice entry appears only on devices whose system speech recognition is available to apps; the microphone is requested only when you tap it, audio is handled by your configured system recognition service (which may process it under its own policy), and this app stores no audio. The app does not request access to your contacts or location, and it holds no camera
     or photo-library permission: photos come only from the system camera or picker you open
-    yourself. The app has no internet permission; Pro purchases go through Google Play, and
-    OCR runs with an offline model bundled in the app.</p>
+    yourself. Pro purchases go through Google Play, and OCR runs with an offline model
+    bundled in the app.</p>
+    <p><strong>Auto currency conversion (optional, off by default)</strong> — if you turn it
+    on in Settings, a clipboard, screenshot or photo bill recognised in a different currency
+    than your base currency is converted at a reference rate from Frankfurter (European
+    Central Bank daily reference rates). Fetching a rate sends only the currency pair
+    (for example USD/CNY) — never amounts, merchants or any ledger data. Rates are cached
+    on your device with their date; offline the cached rate is used, and with no cache you
+    type the rate yourself. Turn the switch off and the app makes no rate requests.</p>
     <h2>Diagnostic log</h2>
     <p>The app keeps a small diagnostic log in its private storage (crash type,
     damaged-data isolation, purchase-status checks, draft-capture counts
@@ -139,7 +144,7 @@
     <p class="meta">微记账 MicroLedger（包名：com.metroledger.ledger）<br>
     最后更新：2026 年 12 月 24 日</p>
     <p class="note"><strong>简短版：</strong>你的账本只保存在你的手机上。微记账无账号、
-    无广告、无数据分析，本版本也没有联网权限。</p>
+    无广告、无数据分析。仅当你开启自动换算时才联网，且只拉取币种对的参考汇率。</p>
     <h2>保存在本机的数据</h2>
     <p>应用会把你创建的账户、流水、分类、预算、还款提醒、草稿、设置和试用状态，仅保存在
     应用在本机的私有存储中。这些数据不会发送给我们，我们也无法看到；你录入的财务数据
@@ -151,8 +156,7 @@
     <p>可选的 Pro 购买（如提供）完全由 Google Play 支付处理，我们不会收到你的银行卡信息；
     应用只从 Google Play 获知 Pro 是否开通，以解锁 Pro 功能和恢复购买。Google 对购买及诊断
     数据的处理适用<a href="https://policies.google.com/privacy">《Google 隐私政策》</a>。
-    应用内打包的 Google Play 支付 / ML Kit 库包含 Google 诊断传输组件；本应用不声明联网
-    权限，这些组件在本应用内没有联网通道。ML Kit 的使用还适用
+    应用内打包的 Google Play 支付 / ML Kit 库包含 Google 诊断传输组件。ML Kit 的使用还适用
     <a href="https://developers.google.com/ml-kit/terms">《ML Kit 服务条款》</a>。</p>
     <h2>权限与可选功能</h2>
     <ul>
@@ -176,8 +180,12 @@
       粘贴或分享的贷款还款短信只在本机解析为还款记录，短信原文不保存。</li>
     </ul>
     <p>语音记账只在系统语音识别对应用开放的设备上出现；点按时才申请麦克风，音频由你配置的系统识别服务处理（可能按其政策处理），本应用不保存音频。应用不申请通讯录或位置权限，也不持有相机或相册权限：照片只来自你亲自打开的系统相机
-    或图片选择器。应用没有联网权限；Pro 购买通过 Google Play 完成，OCR 使用应用内打包的
+    或图片选择器。Pro 购买通过 Google Play 完成，OCR 使用应用内打包的
     离线模型在本机运行。</p>
+    <p><strong>自动换算（可选，默认关闭）</strong> — 在设置中开启后，剪贴板、截图或拍照识别到的
+    账单币种与默认币种不一样时，按 Frankfurter（欧洲央行每日参考汇率）换算入账。拉汇率只发送
+    币种对（如 USD/CNY），不发送金额、商户或任何账本数据。汇率带日期缓存在本机；离线用缓存，
+    没有缓存时由你手填汇率。关闭开关后应用不再请求汇率。</p>
     <h2>诊断日志</h2>
     <p>应用会在私有存储中保留一份小的诊断日志（崩溃类型、损坏数据隔离、购买状态核对、
     草稿捕获计数、帧率汇总），用于排查问题。它绝不包含金额、备注、商户或通知文字，大小有上限，
