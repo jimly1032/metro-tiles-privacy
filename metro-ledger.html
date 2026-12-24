@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MetroLedger — Privacy Policy / 翻面记账隐私政策</title>
+<title>MicroLedger — Privacy Policy / 微记账隐私政策</title>
 <style>
   :root{color-scheme:dark light}
   body{margin:0;background:#111;color:#f2f2f2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;line-height:1.65}
@@ -30,10 +30,10 @@
 
   <section id="en" lang="en">
     <h1>Privacy Policy</h1>
-    <p class="meta">MetroLedger (package: com.metroledger.ledger)<br>
-    Last updated: 21 December 2026</p>
+    <p class="meta">MicroLedger (package: com.metroledger.ledger)<br>
+    Last updated: 24 December 2026</p>
     <p class="note"><strong>The short version:</strong> your ledger stays on your phone.
-    MetroLedger has no account, no ads, no analytics, and no internet permission in this version.</p>
+    MicroLedger has no account, no ads, no analytics, and no internet permission in this version.</p>
     <h2>Data stored on your device</h2>
     <p>The app stores the accounts, transactions, categories, budgets, repayment reminders,
     drafts, settings and trial status you create, only in the app's private storage on your
@@ -48,15 +48,21 @@
     We never receive your payment card details; the app only learns from Google Play whether
     Pro is active, so it can unlock Pro features and restore purchases. Google's handling of
     purchase and diagnostic data is governed by the
-    <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+    <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. The bundled
+    Google Play Billing / ML Kit libraries include Google diagnostic-transport components;
+    this app declares no internet permission, so they have no network path from inside
+    this app. ML Kit use is also governed by the
+    <a href="https://developers.google.com/ml-kit/terms">ML Kit Terms of Service</a>.</p>
     <h2>Permissions and optional features</h2>
     <ul>
-      <li><strong>Notifications</strong> — only for daily and repayment reminders you set.</li>
-      <li><strong>Exact alarms</strong> — only so a reminder arrives at the time you chose.</li>
+      <li><strong>Notifications</strong> — only for reminders you set or enable: daily and repayment reminders, budget alerts at 80%/100%, and notices when an auto-captured draft or a recurring entry is generated. With the app lock on, these hide amounts and merchants.</li>
+      <li><strong>Alarms</strong> — reminders use inexact alarms; the app holds no exact-alarm permission.</li>
       <li><strong>Run at startup</strong> — only to reschedule reminders after a restart, and
       after time-zone or clock changes.</li>
-      <li><strong>Notification access (optional, off unless you grant it)</strong> — if you turn
-      on auto-capture in system settings, the app reads notifications only from payment and
+      <li><strong>Notification access (optional, off by default)</strong> — auto-capture needs
+      both the in-app switch (shown with a disclosure before you turn it on) and the system
+      notification-access grant; turning either off stops capture. When on, the app reads
+      notifications only from payment and
       bank apps (such as WeChat, Alipay and bank apps) and parses them on your device to
       create a draft entry for you to approve, edit or discard. Nothing is recorded without
       your approval, notification content never leaves your device, and no notification
@@ -64,38 +70,58 @@
       The app does not request SMS permission and does not read your text messages.</li>
       <li><strong>Share import</strong> — text or images you explicitly share to the app from
       another app are parsed on your device into a draft; images are not uploaded.</li>
+      <li><strong>Clipboard</strong> — only when you tap “Add from clipboard”, the app reads the clipboard text once and parses it on your device into a draft. It does not monitor the clipboard in the background.</li>
+      <li><strong>WeChat / Alipay bill import</strong> — if you pick an official bill file (WeChat XLSX or Alipay CSV) with the system file picker, it is parsed on your device, shown as a preview with a reconciliation summary, and imported only after you confirm. Order numbers are kept locally to prevent duplicate imports and to let you reconcile exports. The file is never uploaded.</li>
       <li><strong>Photo / screenshot OCR</strong> — when you take a receipt photo with the
       system camera, pick a payment screenshot, or share one to the app, the bundled offline
       OCR model reads the amount and merchant entirely on your device. The image is never
       uploaded and is not stored: a camera photo is kept only in temporary cache during
       recognition and deleted immediately after. Only the resulting draft text (amount,
       merchant, category guess) is kept, for you to approve, edit or discard.</li>
-      <li><strong>Voice entry</strong> — uses the system speech-recognition service; the app
-      does not request microphone permission, and any online processing of your voice is by
-      that system service provider.</li>
+      <li><strong>Loan SMS</strong> — the app never reads your SMS inbox and holds no
+      SMS permission. If you paste or share a loan repayment SMS text, it is parsed
+      on this phone into a repayment record; the text itself is not stored.</li>
     </ul>
-    <p>The app does not request access to your contacts or location, and it holds no camera
+    <p>Voice entry appears only on devices whose system speech recognition is available to apps; the microphone is requested only when you tap it, audio is handled by your configured system recognition service (which may process it under its own policy), and this app stores no audio. The app does not request access to your contacts or location, and it holds no camera
     or photo-library permission: photos come only from the system camera or picker you open
     yourself. The app has no internet permission; Pro purchases go through Google Play, and
     OCR runs with an offline model bundled in the app.</p>
     <h2>Diagnostic log</h2>
     <p>The app keeps a small diagnostic log in its private storage (crash type,
-    damaged-data isolation, purchase-status checks and draft-capture counts) to help
+    damaged-data isolation, purchase-status checks, draft-capture counts
+    and frame-rate summaries) to help
     diagnose problems. It never contains amounts, notes, merchants or notification
     text, it is capped in size, and it is never uploaded. You can export or clear it
     in Settings.</p>
     <h2>Backup export and import</h2>
-    <p>Export writes a backup (JSON) or CSV file to a location you pick with the system file
-    picker. That file contains your ledger; where you keep or send it is entirely under your
-    control, so treat it like any personal financial file. Import reads a file you pick.
-    Backups are never uploaded by the app.</p>
+    <p>Export writes a backup file (plain JSON, or password-encrypted if you choose that
+    option) or a CSV file to a location you pick with the system file picker. Plain backups
+    and CSV files are not encrypted: anyone who gets the file can read your ledger, so treat
+    them like any personal financial file. The optional local auto-backup is also plain and
+    stays in the app's private storage. The encryption password is never stored and cannot
+    be recovered. Restore/import reads a file you pick (a plain or encrypted backup, a CSV
+    of entries, or a WeChat/Alipay bill file): it is parsed on this phone, you see a preview
+    first, and nothing is written until you confirm. Backups are never uploaded by the app.
+    Monthly/yearly report cards are images generated on your device; they leave the app only
+    if you save or share them yourself.</p>
     <h2>Widgets and notifications</h2>
     <p>The home-screen widget and reminder notifications may display amounts and reminder text
     on your own device. Anyone who can see your screen can see them; that is under your control.</p>
+    <h2>Metro Tiles launcher tile</h2>
+    <p>If you also use the Metro Tiles launcher, MetroLedger provides it — and only it —
+    a read-only summary for its live tile: today's and this month's expense and income
+    totals, today's entry count, and your budget progress (budget name, limit and amount
+    spent this month). The provider checks the calling app's package on every query and
+    refuses every other app, and it accepts no writes. It never shares individual
+    transactions, notes or account names; the only name shared is the budget name
+    (the monthly-budget label or the budget's category name). The summary stays on your
+    device and is shown on your home screen, like the widget above.</p>
     <h2>Deleting your data</h2>
     <p>Delete entries in the app, or uninstall the app to remove all app data from the device.
     Because we hold no copy, we cannot recover deleted data — export a backup first if you may
-    want it later. The app is excluded from Android cloud backup.</p>
+    want it later. Android cloud backup and device transfer are disabled for this app
+    (allowBackup is off), so a new phone starts empty unless you import a backup file
+    you exported.</p>
     <h2>Children</h2>
     <p>This app is a general-audience tool and is not directed at children. It collects no
     personal data from anyone, including children.</p>
@@ -110,9 +136,9 @@
 
   <section id="zh" lang="zh-CN">
     <h1>隐私政策</h1>
-    <p class="meta">翻面记账 MetroLedger（包名：com.metroledger.ledger）<br>
-    最后更新：2026 年 12 月 21 日</p>
-    <p class="note"><strong>简短版：</strong>你的账本只保存在你的手机上。翻面记账无账号、
+    <p class="meta">微记账 MicroLedger（包名：com.metroledger.ledger）<br>
+    最后更新：2026 年 12 月 24 日</p>
+    <p class="note"><strong>简短版：</strong>你的账本只保存在你的手机上。微记账无账号、
     无广告、无数据分析，本版本也没有联网权限。</p>
     <h2>保存在本机的数据</h2>
     <p>应用会把你创建的账户、流水、分类、预算、还款提醒、草稿、设置和试用状态，仅保存在
@@ -124,42 +150,59 @@
     <h2>购买（Google Play）</h2>
     <p>可选的 Pro 购买（如提供）完全由 Google Play 支付处理，我们不会收到你的银行卡信息；
     应用只从 Google Play 获知 Pro 是否开通，以解锁 Pro 功能和恢复购买。Google 对购买及诊断
-    数据的处理适用<a href="https://policies.google.com/privacy">《Google 隐私政策》</a>。</p>
+    数据的处理适用<a href="https://policies.google.com/privacy">《Google 隐私政策》</a>。
+    应用内打包的 Google Play 支付 / ML Kit 库包含 Google 诊断传输组件；本应用不声明联网
+    权限，这些组件在本应用内没有联网通道。ML Kit 的使用还适用
+    <a href="https://developers.google.com/ml-kit/terms">《ML Kit 服务条款》</a>。</p>
     <h2>权限与可选功能</h2>
     <ul>
-      <li><strong>通知</strong>——仅用于你设置的每日提醒和还款提醒。</li>
-      <li><strong>精确闹钟</strong>——仅为让提醒在你选定的时间准时到达。</li>
+      <li><strong>通知</strong>——仅用于你设置或开启的提醒：每日与还款提醒、预算用到 80%/100% 的提醒、自动生成草稿或周期账单时的提醒。开启应用锁时，这些通知不显示金额和商户。</li>
+      <li><strong>闹钟</strong>——提醒使用非精确闹钟；应用不持有精确闹钟权限。</li>
       <li><strong>开机启动</strong>——仅为在手机重启、时区或系统时间变化后重新安排提醒。</li>
-      <li><strong>通知使用权（可选，不授予不运行）</strong>——如你在系统设置中开启自动记账，
-      应用只读取支付与银行类应用（如微信、支付宝和银行应用）的通知，在本机解析后生成一条
+      <li><strong>通知使用权（可选，默认关闭）</strong>——自动记账需要同时开启应用内开关
+      （开启前会显著披露读取范围）和系统通知使用权；关闭任一即停止捕获。开启时，应用只读取
+      支付与银行类应用（如微信、支付宝和银行应用）的通知，在本机解析后生成一条
       草稿，由你确认、修改或丢弃；未经你确认不会入账，通知内容不会离开你的手机，除你看到的
       草稿外不保存通知历史。你可随时在系统设置中关闭。应用不申请短信权限，也不读取你的短信。</li>
       <li><strong>分享导入</strong>——你主动从其他应用分享到本应用的文本或图片，只在本机解析
       为草稿；图片不会上传。</li>
+      <li><strong>剪贴板</strong>——仅当你点按「剪贴板补录」时，应用才读取一次剪贴板文本并在本机解析为草稿；不会在后台监听剪贴板。</li>
+      <li><strong>微信/支付宝账单导入</strong>——你通过系统文件选择器选定官方账单文件（微信 XLSX 或支付宝 CSV）后，文件只在本机解析，先给你看预览与对账汇总，确认后才导入。交易单号保存在本机，用于防重复导入和导出对账。文件绝不上传。</li>
       <li><strong>拍照/截图 OCR</strong>——当你用系统相机拍小票、选择支付截图，或把截图分享
       到本应用时，应用内打包的离线 OCR 模型完全在本机识别金额和商户。图片不会上传、不会保存：
       相机照片只在识别期间暂存在临时缓存中，识别后立即删除。仅保留识别出的草稿文字（金额、
       商户、分类猜测），由你确认、修改或丢弃。</li>
-      <li><strong>语音记账</strong>——使用系统语音识别服务；应用不申请麦克风权限，语音如需
-      联网处理，由该系统服务提供方处理。</li>
+      <li><strong>贷款短信</strong>——应用绝不读取短信收件箱，也不持有短信权限。你主动
+      粘贴或分享的贷款还款短信只在本机解析为还款记录，短信原文不保存。</li>
     </ul>
-    <p>应用不申请通讯录或位置权限，也不持有相机或相册权限：照片只来自你亲自打开的系统相机
+    <p>语音记账只在系统语音识别对应用开放的设备上出现；点按时才申请麦克风，音频由你配置的系统识别服务处理（可能按其政策处理），本应用不保存音频。应用不申请通讯录或位置权限，也不持有相机或相册权限：照片只来自你亲自打开的系统相机
     或图片选择器。应用没有联网权限；Pro 购买通过 Google Play 完成，OCR 使用应用内打包的
     离线模型在本机运行。</p>
     <h2>诊断日志</h2>
     <p>应用会在私有存储中保留一份小的诊断日志（崩溃类型、损坏数据隔离、购买状态核对、
-    草稿捕获计数），用于排查问题。它绝不包含金额、备注、商户或通知文字，大小有上限，
+    草稿捕获计数、帧率汇总），用于排查问题。它绝不包含金额、备注、商户或通知文字，大小有上限，
     也绝不上传。你可以在设置中导出或清除它。</p>
     <h2>备份导出与导入</h2>
-    <p>导出会把备份（JSON）或 CSV 文件写到你通过系统文件选择器选定的位置。备份文件包含你的
-    账本，存放在哪里、发给谁完全由你决定，请像对待个人财务文件一样保管。导入则读取你选定的
-    文件。应用不会上传备份。</p>
+    <p>导出会把备份文件（明文 JSON，或你选择加密时的密码加密备份）或 CSV 文件写到你通过系统
+    文件选择器选定的位置。明文备份和 CSV 未加密：拿到文件的人就能读到你的账本，请像对待个人
+    财务文件一样保管。可选的本地自动备份也是明文，只保存在应用私有存储中。加密密码绝不保存、
+    无法找回。恢复/导入则读取你选定的文件（明文或加密备份、流水 CSV，或微信/支付宝账单文件）：
+    在本机解析，先给你看预览，确认后才写入。应用不会上传备份。月度/年度报告卡是在本机生成的
+    图片，仅当你主动保存或分享时才离开应用。</p>
     <h2>小组件与通知</h2>
     <p>桌面小组件和提醒通知可能会在你自己的设备上显示金额和提醒文字。能看到你屏幕的人就能
     看到它们，这由你掌控。</p>
+    <h2>Metro Tiles 启动器磁贴</h2>
+    <p>如果你同时使用 Metro Tiles 启动器，微记账会向它——且仅向它——提供一份只读汇总，
+    供其桌面动态磁贴显示：今日与本月的支出、收入合计，今日记账笔数，以及预算进度
+    （预算名、预算上限与本月已花金额）。该接口每次查询都会校验调用方应用的包名，
+    其他应用一律拒绝，且不接受任何写入。它绝不共享单笔流水、备注或账户名；唯一共享的
+    名称是预算名（月总预算标签或该预算的分类名）。汇总只留在你的设备上、显示在你的
+    桌面上，与上面的小组件一样。</p>
     <h2>删除你的数据</h2>
     <p>在应用内删除记录，或卸载应用即可删除本机上的全部应用数据。由于我们不保留副本，
-    删除后我们无法恢复——如日后可能需要，请先导出备份。本应用不参与 Android 云备份。</p>
+    删除后我们无法恢复——如日后可能需要，请先导出备份。本应用已禁用 Android 云备份与
+    换机迁移（allowBackup 关闭），换新手机时除非导入你导出的备份文件，否则账本为空。</p>
     <h2>儿童</h2>
     <p>本应用是面向普通用户的工具，并非面向儿童设计；它不收集任何人的个人数据，包括儿童。</p>
     <h2>政策变更</h2>
